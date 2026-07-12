@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剑揽尘缘阁 · 燕云十六声百业官网</title>
+    <style>
+        :root {
+            --bg-deep: #080c13;
+            --bg-primary: #0d1520;
+            --bg-secondary: #111b28;
+            --bg-tertiary: #162231;
+            --bg-card: #141e2d;
+            --bg-modal: #0f1926;
+            --gold: #b8944b;
+            --gold-light: #cfb06d;
+            --gold-pale: #dcc89a;
+            --gold-subtle: rgba(184, 148, 75, 0.15);
+            --gold-glow: rgba(184, 148, 75, 0.3);
+            --text-primary: #e4dfd8;
+            --text-secondary: #b5b0a7;
+            --text-muted: #7a7570;
+            --text-dim: #5a5652;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-medium: rgba(255, 255, 255, 0.1);
+            --border-gold: rgba(184, 148, 75, 0.35);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+            --shadow-gold: 0 0 30px rgba(184, 148, 75, 0.12);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --font-display: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --font-body: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            --nav-height: 68px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            letter-spacing: 0.025em;
+            overflow-x: hidden;
+        }
+
+        /* ==================== 导航栏 ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(8, 12, 19, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all var(--transition-smooth);
+            display: flex;
+            align-items: center;
+        }
+        .navbar.scrolled {
+            background: rgba(8, 12, 19, 0.96);
+            border-bottom-color: var(--border-medium);
+            box-shadow: 0 1px 24px rgba(0, 0, 0, 0.45);
+        }
+        .navbar-inner {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .nav-icon-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+            border-radius: 3px;
+            padding: 2px;
+        }
+        .nav-icon-wrap:hover .nav-icon {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 22px var(--gold-glow);
+            background: rgba(184, 148, 75, 0.2);
+        }
+        .nav-icon-wrap:hover .nav-icon::after {
+            background: var(--gold-light);
+            transform: rotate(45deg) scale(1.2);
+        }
+        .nav-icon-wrap .tooltip-hint {
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            background: var(--bg-tertiary);
+            color: var(--text-dim);
+            font-size: 0.6rem;
+            letter-spacing: 0.06em;
+            padding: 3px 8px;
+            border-radius: 3px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition-fast);
+            border: 1px solid var(--border-subtle);
+            font-family: var(--font-display);
+        }
+        .nav-icon-wrap:hover .tooltip-hint {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            color: var(--gold-pale);
+            border-color: var(--border-gold);
+        }
+        .nav-icon {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--gold);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all var(--transition-fast);
+            background: var(--gold-subtle);
+        }
+        .nav-icon::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 1px;
+            transform: rotate(45deg);
+            transition: all var(--transition-fast);
+        }
+        .nav-brand-text-wrap {
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .nav-brand-text {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.06em;
+            transition: color var(--transition-fast);
+            white-space: nowrap;
+        }
+        .nav-brand-text-wrap:hover .nav-brand-text {
+            color: #fff;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .nav-links li {
+            position: relative;
+        }
+        .nav-links a {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            transition: all var(--transition-fast);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: var(--font-display);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 22px;
+            height: 1.5px;
+            background: var(--gold);
+            border-radius: 1px;
+            transition: transform var(--transition-fast);
+            transform-origin: center;
+        }
+        .nav-links a:hover {
+            color: #f0ebe0;
+        }
+        .nav-links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        .nav-links a.active {
+            color: #fff;
+            font-weight: 600;
+        }
+        .nav-links a.active::after {
+            transform: translateX(-50%) scaleX(1);
+            width: 28px;
+            background: var(--gold-light);
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 1.8px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all var(--transition-fast);
+            transform-origin: center;
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(6.8px) rotate(45deg);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-6.8px) rotate(-45deg);
+        }
+
+        /* ==================== 主内容区域 ==================== */
+        .main-content {
+            padding-top: var(--nav-height);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-section {
+            display: none;
+            flex: 1;
+            animation: fadeInUp 0.45s ease forwards;
+        }
+        .content-section.active {
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== 首页 - 轮播图 ==================== */
+        .carousel-wrap {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - var(--nav-height));
+            min-height: 500px;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+        .carousel-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 2;
+            pointer-events: auto;
+        }
+        .slide-bg-img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.45) saturate(0.7);
+        }
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(8, 12, 19, 0.3) 0%, rgba(8, 12, 19, 0.65) 40%, rgba(8, 12, 19, 0.85) 100%);
+            pointer-events: none;
+        }
+        .slide-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 750px;
+            padding: 0 36px;
+            user-select: none;
+        }
+        .slide-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+            border: 1px solid var(--border-gold);
+            padding: 5px 14px;
+            border-radius: 2px;
+            margin-bottom: 24px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+        }
+        .carousel-slide.active .slide-tag {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slide-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        }
+        .carousel-slide.active .slide-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slide-title .gold {
+            color: var(--gold-light);
+        }
+        .slide-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+        }
+        .carousel-slide.active .slide-desc {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .slide-divider {
+            width: 36px;
+            height: 1.5px;
+            background: var(--gold);
+            margin: 0 auto;
+            opacity: 0;
+            transform: scaleX(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.35s;
+        }
+        .carousel-slide.active .slide-divider {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(15, 22, 35, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font-size: 1rem;
+        }
+        .carousel-arrow:hover {
+            background: rgba(22, 34, 49, 0.9);
+            border-color: var(--gold);
+            color: #fff;
+            box-shadow: 0 0 20px var(--gold-glow);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .carousel-arrow.prev {
+            left: 22px;
+        }
+        .carousel-arrow.next {
+            right: 22px;
+        }
+        .carousel-arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .carousel-indicators button {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .carousel-indicators button:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .carousel-indicators button.active {
+            border-color: var(--gold-light);
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold-glow);
+            transform: scale(1.25);
+        }
+
+        /* ==================== 公告墙 ==================== */
+        .announcement-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 18px 36px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .announcement-icon {
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.7rem;
+            color: var(--gold-light);
+            letter-spacing: 0.05em;
+        }
+        .announcement-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+        }
+        .announcement-text .highlight {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+        .announcement-divider {
+            width: 1px;
+            height: 16px;
+            background: var(--border-medium);
+            flex-shrink: 0;
+            display: none;
+        }
+        @media (min-width: 600px) {
+            .announcement-divider {
+                display: block;
+            }
+        }
+
+        /* ==================== 通用区块样式 ==================== */
+        .section-inner {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 56px 32px;
+            min-height: calc(100vh - var(--nav-height) - 200px);
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-inner::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(184, 148, 75, 0.025) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .section-header {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 36px;
+        }
+        .section-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+        .section-line {
+            width: 40px;
+            height: 1.5px;
+            background: var(--gold);
+            margin: 0 auto 12px;
+            opacity: 0.55;
+        }
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            line-height: 1.7;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================== 卡片网格 ==================== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 26px 22px;
+            transition: all var(--transition-fast);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        .card:hover {
+            border-color: var(--border-medium);
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+            transform: translateY(-2px);
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+        .card-icon {
+            width: 30px;
+            height: 30px;
+            border: 1.5px solid var(--border-gold);
+            border-radius: 3px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(45deg);
+            opacity: 0.55;
+            transition: all var(--transition-fast);
+        }
+        .card-icon::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            border-radius: 1px;
+        }
+        .card:hover .card-icon {
+            opacity: 0.85;
+        }
+        .card-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.04em;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        .card-subtitle {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 0.03em;
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            line-height: 1.5;
+        }
+        .card-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.03em;
+            margin-top: 8px;
+        }
+        .card-meta span {
+            background: var(--bg-tertiary);
+            padding: 3px 10px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        /* ==================== 表单样式 ==================== */
+        .form-wrap {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            box-shadow: var(--shadow-card);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--border-medium);
+            border-radius: 0;
+            outline: none;
+            transition: all var(--transition-fast);
+            letter-spacing: 0.03em;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .form-input:focus,
+        .form-select:focus {
+            border-bottom-color: var(--gold);
+            box-shadow: 0 2px 8px -4px var(--gold-glow);
+        }
+        .form-select {
+            cursor: pointer;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b5b0a7' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 4px center;
+            padding-right: 24px;
+        }
+        .form-select option {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            border: 1.5px solid var(--gold);
+            background: transparent;
+            color: var(--gold-light);
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .btn:hover {
+            background: var(--gold);
+            color: #0d1520;
+            box-shadow: 0 0 20px var(--gold-glow);
+            border-color: var(--gold-light);
+        }
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+        .btn-danger {
+            border-color: #a04040;
+            color: #d48585;
+            background: transparent;
+        }
+        .btn-danger:hover {
+            background: #a04040;
+            color: #fff;
+            border-color: #c05050;
+            box-shadow: 0 0 16px rgba(180, 60, 60, 0.3);
+        }
+        .btn-success {
+            border-color: #4a8a5a;
+            color: #7dbe8e;
+            background: transparent;
+        }
+        .btn-success:hover {
+            background: #4a8a5a;
+            color: #fff;
+            border-color: #5da06d;
+            box-shadow: 0 0 16px rgba(74, 138, 90, 0.3);
+        }
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+        .btn-login {
+            border-color: var(--gold);
+            color: #fff;
+            background: rgba(184, 148, 75, 0.2);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+        .btn-login:hover {
+            background: var(--gold);
+            color: #0d1520;
+            box-shadow: 0 0 28px var(--gold-glow);
+            border-color: var(--gold-light);
+        }
+        .login-error {
+            color: #d48585;
+            font-size: 0.78rem;
+            text-align: center;
+            letter-spacing: 0.04em;
+            min-height: 20px;
+            transition: all var(--transition-fast);
+            margin-top: 4px;
+        }
+
+        /* ==================== 模态框 ==================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal {
+            background: var(--bg-modal);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-xl);
+            padding: 32px 28px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            line-height: 1;
+        }
+        .modal-close:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .modal-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.05em;
+            text-align: center;
+            margin-bottom: 24px;
+            font-family: var(--font-display);
+        }
+        .modal-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 20px;
+        }
+        .modal-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-fast);
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            font-family: var(--font-display);
+        }
+        .modal-tab.active {
+            color: var(--gold-light);
+            border-bottom-color: var(--gold);
+        }
+        .modal-tab:hover {
+            color: #e0d8c8;
+        }
+
+        /* ==================== 登录模态框专属 ==================== */
+        .login-modal {
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-icon-large {
+            width: 52px;
+            height: 52px;
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: var(--gold-subtle);
+        }
+        .login-icon-large::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 2px;
+            transform: rotate(45deg);
+        }
+
+        /* ==================== 管理面板列表项 ==================== */
+        .admin-list-item {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: all var(--transition-fast);
+        }
+        .admin-list-item:hover {
+            border-color: var(--border-medium);
+        }
+        .admin-list-info {
+            flex: 1;
+            min-width: 140px;
+        }
+        .admin-list-info .name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+        }
+        .admin-list-info .detail {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            margin-top: 2px;
+        }
+        .admin-empty {
+            text-align: center;
+            color: var(--text-dim);
+            padding: 28px;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ==================== 页脚 ==================== */
+        .site-footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            padding: 44px 32px 28px;
+            position: relative;
+            z-index: 5;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 32px;
+        }
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.08em;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+        .footer-col p,
+        .footer-col a {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+            line-height: 2;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+            display: block;
+            cursor: pointer;
+        }
+        .footer-col a:hover {
+            color: var(--gold-light);
+        }
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+        .footer-brand-desc {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            letter-spacing: 0.03em;
+            line-height: 1.6;
+            max-width: 260px;
+        }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 0.04em;
+        }
+        .copy-btn {
+            cursor: pointer;
+            color: var(--gold-light);
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            background: none;
+            border: none;
+            font-size: inherit;
+            font-family: inherit;
+            letter-spacing: inherit;
+        }
+        .copy-btn:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* ==================== Toast提示 ==================== */
+        .toast {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(4px);
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 1024px) {
+            .navbar-inner {
+                padding: 0 20px;
+            }
+            .nav-links a {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+            .carousel-arrow {
+                width: 38px;
+                height: 38px;
+            }
+            .carousel-arrow.prev {
+                left: 12px;
+            }
+            .carousel-arrow.next {
+                right: 12px;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            .card-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 14px;
+            }
+            .nav-icon-wrap .tooltip-hint {
+                display: none;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: rgba(8, 12, 19, 0.97);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                flex-direction: column;
+                padding: 12px 0;
+                gap: 0;
+                border-bottom: 1px solid var(--border-medium);
+                transform: translateY(-120%);
+                opacity: 0;
+                transition: all var(--transition-smooth);
+                pointer-events: none;
+                box-shadow: var(--shadow-lg);
+            }
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-links a {
+                padding: 13px 24px;
+                font-size: 0.9rem;
+                text-align: center;
+                border-radius: 0;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .carousel-wrap {
+                min-height: 380px;
+                height: 55vh;
+            }
+            .slide-content {
+                padding: 0 20px;
+            }
+            .carousel-arrow {
+                width: 32px;
+                height: 32px;
+            }
+            .carousel-indicators {
+                bottom: 18px;
+                gap: 8px;
+            }
+            .carousel-indicators button {
+                width: 7px;
+                height: 7px;
+            }
+            .section-inner {
+                padding: 40px 16px;
+                min-height: auto;
+            }
+            .form-wrap {
+                padding: 24px 18px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+            }
+            .footer-brand-desc {
+                max-width: 100%;
+            }
+            .modal {
+                padding: 24px 18px;
+                max-width: 95vw;
+            }
+            .announcement-bar {
+                padding: 14px 16px;
+                gap: 8px;
+            }
+            .announcement-text {
+                font-size: 0.8rem;
+            }
+            .nav-icon-wrap .tooltip-hint {
+                display: none;
+            }
+            .login-modal {
+                max-width: 90vw;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-brand-text {
+                font-size: 1rem;
+            }
+            .nav-icon {
+                width: 28px;
+                height: 28px;
+            }
+            .nav-icon::after {
+                width: 7px;
+                height: 7px;
+            }
+            .carousel-wrap {
+                min-height: 300px;
+                height: 45vh;
+            }
+            .slide-title {
+                font-size: 1.35rem;
+            }
+            .slide-desc {
+                font-size: 0.8rem;
+            }
+            .slide-tag {
+                font-size: 0.6rem;
+                padding: 4px 10px;
+            }
+            .carousel-arrow {
+                width: 28px;
+                height: 28px;
+            }
+            .carousel-arrow svg {
+                width: 12px;
+                height: 12px;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .section-inner {
+                padding: 28px 12px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            .modal {
+                padding: 20px 14px;
+                border-radius: var(--radius-lg);
+            }
+            .admin-list-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .login-modal {
+                max-width: 92vw;
+                padding: 24px 16px;
+            }
+            .admin-panel-full .admin-tabs {
+                flex-wrap: wrap;
+            }
+            .admin-panel-full .admin-tab {
+                flex: 0 0 auto;
+                padding: 10px 12px;
+                font-size: 0.78rem;
+            }
+        }
+
+        /* ==================== 扩展管理面板 ==================== */
+        .admin-panel-full {
+            max-width: 960px !important;
+            width: 95vw !important;
+            max-height: 90vh !important;
+            padding: 28px 24px !important;
+        }
+        .admin-tabs {
+            display: flex;
+            gap: 2px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 10px 18px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            transition: all var(--transition-fast);
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            font-family: var(--font-display);
+            white-space: nowrap;
+        }
+        .admin-tab:hover {
+            color: #e0d8c8;
+        }
+        .admin-tab.active {
+            color: var(--gold-light);
+            border-bottom-color: var(--gold);
+        }
+        .admin-panel-body {
+            min-height: 320px;
+            max-height: calc(90vh - 160px);
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .admin-panel-body::-webkit-scrollbar {
+            width: 4px;
+        }
+        .admin-panel-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .admin-panel-body::-webkit-scrollbar-thumb {
+            background: var(--border-medium);
+            border-radius: 2px;
+        }
+
+        .admin-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .badge-pending {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #d4a060;
+            border: 1px solid rgba(212, 160, 96, 0.4);
+            background: rgba(212, 160, 96, 0.1);
+            padding: 2px 10px;
+            border-radius: 3px;
+            margin-left: 6px;
+        }
+        .badge-approved {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: #7dbe8e;
+            border: 1px solid rgba(74, 138, 90, 0.4);
+            background: rgba(74, 138, 90, 0.1);
+            padding: 2px 10px;
+            border-radius: 3px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .admin-actions .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.7rem;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 12px 0;
+            font-size: 0.95rem;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: transparent;
+            border: none;
+            border-bottom: 1.5px solid var(--border-medium);
+            border-radius: 0;
+            outline: none;
+            transition: all var(--transition-fast);
+            letter-spacing: 0.03em;
+            resize: vertical;
+            min-height: 60px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .form-textarea:focus {
+            border-bottom-color: var(--gold);
+            box-shadow: 0 2px 8px -4px var(--gold-glow);
+        }
+
+        .admin-list-item.pending-item {
+            border-left: 3px solid rgba(212, 160, 96, 0.5);
+        }
+        .admin-list-item.approved-item {
+            border-left: 3px solid rgba(74, 138, 90, 0.4);
+        }
+
+        .activity-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+        }
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        .activity-card:hover {
+            border-color: var(--border-medium);
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+            transform: translateY(-2px);
+        }
+        .activity-card:hover::before {
+            opacity: 1;
+        }
+        .activity-card .card-title {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .activity-card .card-meta {
+            margin-top: 8px;
+        }
+
+        /* ==================== 活动详情模态框（公众号样式） ==================== */
+        .activity-detail-modal {
+            max-width: 720px !important;
+            width: 90vw !important;
+            max-height: 90vh !important;
+            padding: 0 !important;
+            border-radius: var(--radius-lg) !important;
+            overflow: hidden !important;
+            background: var(--bg-primary) !important;
+        }
+        .activity-detail-inner {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .activity-detail-inner::-webkit-scrollbar {
+            width: 4px;
+        }
+        .activity-detail-inner::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .activity-detail-inner::-webkit-scrollbar-thumb {
+            background: var(--border-medium);
+            border-radius: 2px;
+        }
+        .activity-detail-banner {
+            width: 100%;
+            height: 320px;
+            background: var(--bg-tertiary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .activity-detail-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .activity-detail-banner .banner-placeholder {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            opacity: 0.5;
+        }
+        .activity-detail-banner .banner-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(transparent, rgba(13, 21, 32, 0.9));
+        }
+        .activity-detail-body {
+            padding: 28px 32px 32px;
+        }
+        .activity-detail-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+        .activity-detail-meta {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .activity-detail-meta span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+        .activity-detail-meta span::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            margin-right: 8px;
+            vertical-align: middle;
+            opacity: 0.5;
+        }
+        .activity-detail-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            white-space: pre-wrap;
+        }
+        .activity-detail-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .activity-detail-images.single {
+            grid-template-columns: 1fr;
+        }
+        .activity-detail-images img {
+            width: 100%;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: block;
+        }
+        .activity-detail-images img:hover {
+            border-color: var(--border-medium);
+            box-shadow: 0 0 16px rgba(0, 0, 0, 0.3);
+            transform: scale(1.01);
+        }
+        .activity-detail-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all var(--transition-fast);
+            backdrop-filter: blur(4px);
+            line-height: 1;
+        }
+        .activity-detail-close:hover {
+            background: rgba(0, 0, 0, 0.7);
+            border-color: var(--gold);
+        }
+        @media (max-width: 600px) {
+            .activity-detail-banner {
+                height: 200px;
+            }
+            .activity-detail-body {
+                padding: 20px 18px 24px;
+            }
+            .activity-detail-title {
+                font-size: 1.2rem;
+            }
+            .activity-detail-images {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== 图片预览模态框 ==================== */
+        .image-preview-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+        .image-preview-overlay.open {
+            display: flex;
+        }
+        .image-preview-overlay img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            object-fit: contain;
+        }
+
+        /* ==================== 史书详情模态框 ==================== */
+        .history-detail-modal {
+            max-width: 650px !important;
+            width: 85vw !important;
+            max-height: 80vh !important;
+            padding: 0 !important;
+            border-radius: var(--radius-lg) !important;
+            overflow: hidden !important;
+            background: var(--bg-primary) !important;
+        }
+        .history-detail-inner {
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 36px 32px 32px;
+            position: relative;
+        }
+        .history-detail-inner::-webkit-scrollbar {
+            width: 4px;
+        }
+        .history-detail-inner::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .history-detail-inner::-webkit-scrollbar-thumb {
+            background: var(--border-medium);
+            border-radius: 2px;
+        }
+        .history-detail-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            line-height: 1;
+            z-index: 5;
+        }
+        .history-detail-close:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .history-detail-line {
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            margin-bottom: 18px;
+            opacity: 0.5;
+        }
+        .history-detail-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        .history-detail-time {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .history-detail-content {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+        @media (max-width: 600px) {
+            .history-detail-inner {
+                padding: 24px 18px 24px;
+            }
+            .history-detail-title {
+                font-size: 1.15rem;
+            }
+            .history-detail-content {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <div class="nav-brand">
+                <!-- 图标：后台管理入口 -->
+                <span class="nav-icon-wrap" onclick="openLoginModal(event)" title="后台管理">
+                    <span class="nav-icon"></span>
+                    <span class="tooltip-hint">管理</span>
+                </span>
+                <!-- 文字：回到首页 -->
+                <span class="nav-brand-text-wrap" onclick="navigateTo('home')" title="回到首页">
+                    <span class="nav-brand-text">剑揽尘缘阁</span>
+                </span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a data-nav="home" class="active" onclick="navigateTo('home')">首页</a></li>
+                <li><a data-nav="enroll" onclick="navigateTo('enroll')">百业报名</a></li>
+                <li><a data-nav="members" onclick="navigateTo('members')">百业成员</a></li>
+                <li><a data-nav="activities" onclick="navigateTo('activities')">百业活动</a></li>
+                <li><a data-nav="history" onclick="navigateTo('history')">史书</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ==================== Toast提示 ==================== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ==================== 主内容区域 ==================== -->
+    <main class="main-content" id="mainContent">
+
+        <!-- 首页 -->
+        <section class="content-section active" id="section-home">
+            <div class="carousel-wrap" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide active" data-slide="0">
+                        <div class="slide-bg-img" style="background-image:url('https://picsum.photos/1920/900?random=101');"></div>
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <span class="slide-tag">JianLan · Honor</span>
+                            <h1 class="slide-title">剑揽<span class="gold">尘缘</span>，共赴江湖</h1>
+                            <div class="slide-divider"></div>
+                            <p class="slide-desc">燕云十六声百业组织，汇聚天下豪杰，以剑为誓，以心为盟。</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide" data-slide="1">
+                        <div class="slide-bg-img" style="background-image:url('https://picsum.photos/1920/900?random=102');"></div>
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <span class="slide-tag">JianLan · Legacy</span>
+                            <h2 class="slide-title">传承<span class="gold">·</span>精进</h2>
+                            <div class="slide-divider"></div>
+                            <p class="slide-desc">在刀光剑影中淬炼技艺，于岁月流转间铸就传奇。</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide" data-slide="2">
+                        <div class="slide-bg-img" style="background-image:url('https://picsum.photos/1920/900?random=103');"></div>
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <span class="slide-tag">JianLan · Unity</span>
+                            <h2 class="slide-title">同心<span class="gold">协力</span>，共铸辉煌</h2>
+                            <div class="slide-divider"></div>
+                            <p class="slide-desc">志同道合者并肩前行，凝聚每一份力量，成就彼此的高度。</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide" data-slide="3">
+                        <div class="slide-bg-img" style="background-image:url('https://picsum.photos/1920/900?random=104');"></div>
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <span class="slide-tag">JianLan · Vision</span>
+                            <h2 class="slide-title">洞见<span class="gold">未来</span>，引领风潮</h2>
+                            <div class="slide-divider"></div>
+                            <p class="slide-desc">以深远视野把握时代脉搏，在变革中引领百业前行。</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-arrow prev" id="carouselPrev" aria-label="上一张">
+                    <svg viewBox="0 0 24 24"><polyline points="15 4 7 12 15 20"/></svg>
+                </button>
+                <button class="carousel-arrow next" id="carouselNext" aria-label="下一张">
+                    <svg viewBox="0 0 24 24"><polyline points="9 4 17 12 9 20"/></svg>
+                </button>
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <button class="active" data-dot="0" aria-label="幻灯片1"></button>
+                    <button data-dot="1" aria-label="幻灯片2"></button>
+                    <button data-dot="2" aria-label="幻灯片3"></button>
+                    <button data-dot="3" aria-label="幻灯片4"></button>
+                </div>
+            </div>
+            <!-- 公告墙 -->
+            <div class="announcement-bar" id="announcementBar">
+                <div class="announcement-icon">告</div>
+                <span class="announcement-text" id="announcementText1">📢 欢迎加入<span class="highlight">剑揽尘缘阁</span>，百业纳新火热进行中！</span>
+                <span class="announcement-divider"></span>
+                <span class="announcement-text" id="announcementText2">✨ 近期活动筹备中，敬请关注<span class="highlight">史书</span>页面获取最新动态。</span>
+            </div>
+        </section>
+
+        <!-- 百业报名 -->
+        <section class="content-section" id="section-enroll">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-tag">Baiye · Enroll</div>
+                    <h2 class="section-title">百业报名</h2>
+                    <div class="section-line"></div>
+                    <p class="section-desc">填写信息，申请加入剑揽尘缘阁</p>
+                </div>
+                <div class="form-wrap" id="enrollFormWrap">
+                    <div class="form-group">
+                        <label class="form-label">姓名</label>
+                        <input type="text" class="form-input" id="enrollName" placeholder="请输入您的角色名">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">时间</label>
+                        <select class="form-select" id="enrollTime">
+                            <option value="">请选择时间</option>
+                            <option value="9点">9点</option>
+                            <option value="9点半">9点半</option>
+                            <option value="10点">10点</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">流派</label>
+                        <select class="form-select" id="enrollStyle">
+                            <option value="">请选择流派</option>
+                            <option value="鸣金虹">鸣金虹</option>
+                            <option value="鸣金影">鸣金影</option>
+                            <option value="牵丝玉">牵丝玉</option>
+                            <option value="牵丝霖">牵丝霖</option>
+                            <option value="牵丝翊">牵丝翊</option>
+                            <option value="破竹风">破竹风</option>
+                            <option value="破竹尘">破竹尘</option>
+                            <option value="破竹鸢">破竹鸢</option>
+                            <option value="裂石威">裂石威</option>
+                            <option value="裂石钧">裂石钧</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-block" onclick="submitEnroll()">提交报名</button>
+                </div>
+                <!-- 公示栏 -->
+                <div style="max-width:700px;width:100%;position:relative;z-index:1;margin-top:40px;">
+                    <div class="section-header">
+                        <div class="section-tag">Public · Board</div>
+                        <h3 style="color:#fff;font-size:1.2rem;letter-spacing:0.05em;">公示栏</h3>
+                        <div class="section-line"></div>
+                        <p class="section-desc" style="font-size:0.82rem;">已通过审核的报名记录</p>
+                    </div>
+                    <div id="approvedEnrollList" style="display:flex;flex-direction:column;gap:10px;">
+                        <div class="admin-empty">暂无已通过的报名记录</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 百业成员 -->
+        <section class="content-section" id="section-members">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-tag">Baiye · Members</div>
+                    <h2 class="section-title">百业成员</h2>
+                    <div class="section-line"></div>
+                    <p class="section-desc">剑揽尘缘阁正式成员名录</p>
+                </div>
+                <button class="btn" onclick="openMemberModal()" style="margin-bottom:24px;position:relative;z-index:1;">+ 添加成员</button>
+                <div class="card-grid" id="membersGrid">
+                    <div class="admin-empty" style="grid-column:1/-1;">暂无成员，请添加</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 百业活动 -->
+        <section class="content-section" id="section-activities">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-tag">Baiye · Events</div>
+                    <h2 class="section-title">百业活动</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="card-grid" id="activitiesGrid" style="max-width:800px;">
+                    <div class="admin-empty" style="grid-column:1/-1;">暂无活动，敬请期待</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 史书 -->
+        <section class="content-section" id="section-history">
+            <div class="section-inner">
+                <div class="section-header">
+                    <div class="section-tag">Baiye · Chronicle</div>
+                    <h2 class="section-title">史书</h2>
+                    <div class="section-line"></div>
+                    <p class="section-desc">记录百业趣事，铭刻每一个值得回味的瞬间</p>
+                </div>
+                <button class="btn" onclick="openHistoryModal()" style="margin-bottom:24px;position:relative;z-index:1;">+ 记录趣事</button>
+                <div id="approvedHistoryList" style="max-width:700px;width:100%;position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;">
+                    <div class="admin-empty">暂无已发布的趣事</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <div class="footer-brand">剑揽尘缘阁</div>
+                <p class="footer-brand-desc">燕云十六声百业组织，汇聚天下豪杰，以剑为誓，以心为盟，共赴江湖。</p>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <p>微信号：<button class="copy-btn" onclick="copyWechat()" title="点击复制">xxxxxxxxxx</button></p>
+                <a href="mailto:xxxxxx@qq.com">邮箱：xxxxxx@qq.com</a>
+            </div>
+            <div class="footer-col">
+                <h4>快速导航</h4>
+                <a onclick="navigateTo('home')">首页</a>
+                <a onclick="navigateTo('enroll')">百业报名</a>
+                <a onclick="navigateTo('members')">百业成员</a>
+                <a onclick="navigateTo('activities')">百业活动</a>
+                <a onclick="navigateTo('history')">史书</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            剑揽尘缘阁 · 燕云十六声百业官网 &copy; 2026
+        </div>
+    </footer>
+
+    <!-- ==================== 登录模态框 ==================== -->
+    <div class="modal-overlay" id="loginModalOverlay">
+        <div class="modal login-modal">
+            <button class="modal-close" onclick="closeLoginModal()">✕</button>
+            <div class="login-icon-large"></div>
+            <div class="modal-title">后台管理登录</div>
+            <div class="modal-subtitle">请输入管理员账号和密码</div>
+            <div class="form-group">
+                <label class="form-label">账号</label>
+                <input type="text" class="form-input" id="loginUsername" placeholder="请输入管理员账号" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label class="form-label">密码</label>
+                <input type="password" class="form-input" id="loginPassword" placeholder="请输入管理员密码" autocomplete="off">
+            </div>
+            <div class="login-error" id="loginError"></div>
+            <button class="btn btn-block btn-login" onclick="handleLogin()">登 录</button>
+        </div>
+    </div>
+
+    <!-- ==================== 添加成员模态框 ==================== -->
+    <div class="modal-overlay" id="memberModalOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeMemberModal()">✕</button>
+            <div class="modal-title">添加成员</div>
+            <div class="form-group">
+                <label class="form-label">角色名</label>
+                <input type="text" class="form-input" id="memberName" placeholder="请输入角色名">
+            </div>
+            <div class="form-group">
+                <label class="form-label">加入时间</label>
+                <input type="text" class="form-input" id="memberJoinTime" placeholder="如：2024年3月">
+            </div>
+            <div class="form-group">
+                <label class="form-label">流派</label>
+                <select class="form-select" id="memberStyle">
+                    <option value="">请选择流派</option>
+                    <option value="鸣金虹">鸣金虹</option>
+                    <option value="鸣金影">鸣金影</option>
+                    <option value="牵丝玉">牵丝玉</option>
+                    <option value="牵丝霖">牵丝霖</option>
+                    <option value="牵丝翊">牵丝翊</option>
+                    <option value="破竹风">破竹风</option>
+                    <option value="破竹尘">破竹尘</option>
+                    <option value="破竹鸢">破竹鸢</option>
+                    <option value="裂石威">裂石威</option>
+                    <option value="裂石钧">裂石钧</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">个人简介</label>
+                <input type="text" class="form-input" id="memberBio" placeholder="简短介绍">
+            </div>
+            <button class="btn btn-block" onclick="addMember()">确认添加</button>
+        </div>
+    </div>
+
+    <!-- ==================== 记录趣事模态框 ==================== -->
+    <div class="modal-overlay" id="historyModalOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeHistoryModal()">✕</button>
+            <div class="modal-title">记录趣事</div>
+            <div class="form-group">
+                <label class="form-label">标题</label>
+                <input type="text" class="form-input" id="historyTitle" placeholder="趣事标题">
+            </div>
+            <div class="form-group">
+                <label class="form-label">时间</label>
+                <input type="text" class="form-input" id="historyTime" placeholder="如：2024年5月">
+            </div>
+            <div class="form-group">
+                <label class="form-label">内容</label>
+                <input type="text" class="form-input" id="historyContent" placeholder="描述这段趣事">
+            </div>
+            <button class="btn btn-block" onclick="submitHistory()">提交（需审核）</button>
+        </div>
+    </div>
+
+    <!-- ==================== 管理面板模态框（扩展版） ==================== -->
+    <div class="modal-overlay" id="adminModalOverlay">
+        <div class="modal admin-panel-full">
+            <button class="modal-close" onclick="closeAdminPanel()">✕</button>
+            <div class="modal-title">
+                后台管理系统
+                <span onclick="logoutAdmin()" style="font-size:0.7rem;font-weight:400;color:var(--text-muted);cursor:pointer;margin-left:12px;letter-spacing:0.04em;border:1px solid var(--border-subtle);padding:2px 10px;border-radius:3px;vertical-align:middle;">退出登录</span>
+            </div>
+            <div class="admin-tabs" id="adminTabs">
+                <button class="admin-tab active" data-admin-tab="announcement" onclick="switchAdminTab('announcement')">公告管理</button>
+                <button class="admin-tab" data-admin-tab="enroll" onclick="switchAdminTab('enroll')">报名审批</button>
+                <button class="admin-tab" data-admin-tab="members" onclick="switchAdminTab('members')">成员审核</button>
+                <button class="admin-tab" data-admin-tab="activities" onclick="switchAdminTab('activities')">活动管理</button>
+                <button class="admin-tab" data-admin-tab="carousel" onclick="switchAdminTab('carousel')">轮播管理</button>
+                <button class="admin-tab" data-admin-tab="history" onclick="switchAdminTab('history')">史书管理</button>
+            </div>
+            <div class="admin-panel-body" id="adminPanelContent">
+                <div class="admin-empty">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 编辑史书模态框 ==================== -->
+    <div class="modal-overlay" id="editHistoryModalOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeEditHistoryModal()">✕</button>
+            <div class="modal-title">编辑趣事</div>
+            <div class="form-group">
+                <label class="form-label">标题</label>
+                <input type="text" class="form-input" id="editHistoryTitle" placeholder="趣事标题">
+            </div>
+            <div class="form-group">
+                <label class="form-label">时间</label>
+                <input type="text" class="form-input" id="editHistoryTime" placeholder="如：2024年5月">
+            </div>
+            <div class="form-group">
+                <label class="form-label">内容</label>
+                <textarea class="form-textarea" id="editHistoryContent" placeholder="描述这段趣事" rows="3"></textarea>
+            </div>
+            <button class="btn btn-block" onclick="confirmEditHistory()">保存修改</button>
+        </div>
+    </div>
+
+    <!-- ==================== 活动详情模态框（公众号样式） ==================== -->
+    <div class="modal-overlay" id="activityDetailOverlay">
+        <div class="modal activity-detail-modal">
+            <div class="activity-detail-inner" id="activityDetailInner">
+                <div class="activity-detail-banner" id="activityDetailBanner">
+                    <span class="banner-placeholder">暂无封面图片</span>
+                    <div class="banner-overlay"></div>
+                </div>
+                <button class="activity-detail-close" onclick="closeActivityDetail()">✕</button>
+                <div class="activity-detail-body">
+                    <div class="activity-detail-title" id="activityDetailTitle"></div>
+                    <div class="activity-detail-meta" id="activityDetailMeta"></div>
+                    <div class="activity-detail-desc" id="activityDetailDesc"></div>
+                    <div id="activityDetailImages"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 图片全屏预览 ==================== -->
+    <div class="image-preview-overlay" id="imagePreviewOverlay" onclick="closeImagePreview()">
+        <img id="imagePreviewImg" src="" alt="预览">
+    </div>
+
+    <!-- ==================== 史书详情模态框 ==================== -->
+    <div class="modal-overlay" id="historyDetailOverlay">
+        <div class="modal history-detail-modal">
+            <div class="history-detail-inner" id="historyDetailInner">
+                <button class="history-detail-close" onclick="closeHistoryDetail()">✕</button>
+                <div class="history-detail-line"></div>
+                <div class="history-detail-title" id="historyDetailTitle"></div>
+                <div class="history-detail-time" id="historyDetailTime"></div>
+                <div class="history-detail-content" id="historyDetailContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 脚本 ==================== -->
+    <script>
+        (function() {
+            // ============ 管理员账号配置 ============
+            const ADMIN_USERNAME = 'jianlanchenyuange';
+            const ADMIN_PASSWORD = 'jlcyg202669';
+
+            // ============ 登录状态 ============
+            let isAdminLoggedIn = false;
+
+            // ============ 数据层：内存缓存 + 服务器API ============
+            const STORAGE_KEYS = {
+                pendingEnroll: 'jlc_pendingEnroll',
+                approvedEnroll: 'jlc_approvedEnroll',
+                pendingMembers: 'jlc_pendingMembers',
+                members: 'jlc_members',
+                activities: 'jlc_activities',
+                pendingHistory: 'jlc_pendingHistory',
+                approvedHistory: 'jlc_approvedHistory',
+                announcements: 'jlc_announcements',
+                carouselImages: 'jlc_carouselImages',
+                adminSession: 'adminSession',
+            };
+
+            const LOCAL_KEYS = Object.values(STORAGE_KEYS);
+
+            let dataCache = {};
+
+            async function loadAllData() {
+                const types = LOCAL_KEYS;
+                let hasMigrated = false;
+                for (const key of types) {
+                    try {
+                        const res = await fetch('/api/' + key);
+                        dataCache[key] = await res.json();
+                    } catch (e) {
+                        dataCache[key] = [];
+                    }
+                    // 迁移旧 localStorage 数据
+                    if (dataCache[key].length === 0 && localStorage.getItem(key) !== null) {
+                        try {
+                            const localData = JSON.parse(localStorage.getItem(key));
+                            if (localData && localData.length > 0) {
+                                dataCache[key] = localData;
+                                hasMigrated = true;
+                            }
+                        } catch (e) {}
+                    }
+                }
+                if (hasMigrated) {
+                    // 把所有缓存数据同步到服务器
+                    for (const key of types) {
+                        await fetch('/api/' + key, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(dataCache[key]),
+                        });
+                    }
+                    // 迁移 admin session
+                    const oldSession = localStorage.getItem('jlc_admin_session');
+                    if (oldSession === 'true') {
+                        await fetch('/api/adminSession', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify([true]),
+                        });
+                        dataCache['adminSession'] = [true];
+                    }
+                    console.log('✓ 已从浏览器迁移旧数据到服务器');
+                }
+            }
+
+            function getData(key) {
+                if (!dataCache[key]) dataCache[key] = [];
+                const val = dataCache[key];
+                return Array.isArray(val) ? val : [];
+            }
+
+            function setData(key, data) {
+                dataCache[key] = data;
+                fetch('/api/' + key, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                }).catch(() => {});
+            }
+
+            // ============ DOM元素 ============
+            const navbar = document.getElementById('navbar');
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+            const allNavAnchors = navLinks.querySelectorAll('a[data-nav]');
+            const sections = {
+                home: document.getElementById('section-home'),
+                enroll: document.getElementById('section-enroll'),
+                members: document.getElementById('section-members'),
+                activities: document.getElementById('section-activities'),
+                history: document.getElementById('section-history'),
+            };
+            const carouselTrack = document.getElementById('carouselTrack');
+            const carouselSlides = carouselTrack.querySelectorAll('.carousel-slide');
+            const carouselPrev = document.getElementById('carouselPrev');
+            const carouselNext = document.getElementById('carouselNext');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            const dotButtons = carouselIndicators.querySelectorAll('button[data-dot]');
+            const totalSlides = carouselSlides.length;
+            const toast = document.getElementById('toast');
+
+            let currentSlide = 0;
+            let carouselInterval = null;
+            let carouselPaused = false;
+            const AUTO_PLAY_DELAY = 5000;
+            let adminTabCurrent = 'enroll';
+
+            // ============ Toast ============
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2200);
+            }
+
+            // ============ 导航切换 ============
+            function setActiveNav(navName) {
+                allNavAnchors.forEach(a => a.classList.remove('active'));
+                const target = navLinks.querySelector(`a[data-nav="${navName}"]`);
+                if (target) target.classList.add('active');
+            }
+
+            function showSection(sectionName) {
+                Object.keys(sections).forEach(key => {
+                    sections[key].classList.remove('active');
+                });
+                if (sections[sectionName]) {
+                    sections[sectionName].classList.add('active');
+                    sections[sectionName].style.animation = 'none';
+                    sections[sectionName].offsetHeight;
+                    sections[sectionName].style.animation = 'fadeInUp 0.45s ease forwards';
+                }
+            }
+
+            function navigateTo(sectionName) {
+                setActiveNav(sectionName);
+                showSection(sectionName);
+                if (navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    navToggle.classList.remove('active');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (sectionName === 'home') {
+                    startCarouselAutoPlay();
+                    resetSlideAnimations();
+                } else {
+                    stopCarouselAutoPlay();
+                }
+                if (sectionName === 'enroll') renderApprovedEnroll();
+                if (sectionName === 'members') renderMembers();
+                if (sectionName === 'activities') renderActivities();
+                if (sectionName === 'history') renderApprovedHistory();
+            }
+
+            allNavAnchors.forEach(a => {
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const navName = this.getAttribute('data-nav');
+                    navigateTo(navName);
+                });
+            });
+
+            // 移动端汉堡菜单
+            navToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('open');
+            });
+            document.addEventListener('click', function(e) {
+                if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                    if (navLinks.classList.contains('open')) {
+                        navLinks.classList.remove('open');
+                        navToggle.classList.remove('active');
+                    }
+                }
+            });
+
+            // ============ 登录逻辑 ============
+            function openLoginModal(e) {
+                if (e) e.stopPropagation();
+                const saved = getData('adminSession');
+                if (saved.length > 0 && saved[0] === true) {
+                    isAdminLoggedIn = true;
+                    closeLoginModal();
+                    openAdminPanel();
+                    return;
+                }
+                document.getElementById('loginModalOverlay').classList.add('open');
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginError').textContent = '';
+                setTimeout(() => {
+                    document.getElementById('loginUsername').focus();
+                }, 350);
+            }
+
+            function closeLoginModal() {
+                document.getElementById('loginModalOverlay').classList.remove('open');
+                document.getElementById('loginError').textContent = '';
+            }
+
+            function handleLogin() {
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                const errorEl = document.getElementById('loginError');
+
+                if (!username) {
+                    errorEl.textContent = '请输入账号';
+                    return;
+                }
+                if (!password) {
+                    errorEl.textContent = '请输入密码';
+                    return;
+                }
+                if (username !== ADMIN_USERNAME || password !== ADMIN_PASSWORD) {
+                    errorEl.textContent = '账号或密码错误，请重试';
+                    document.getElementById('loginPassword').value = '';
+                    document.getElementById('loginPassword').focus();
+                    return;
+                }
+                isAdminLoggedIn = true;
+                setData('adminSession', [true]);
+                errorEl.textContent = '';
+                closeLoginModal();
+                openAdminPanel();
+                showToast('✅ 登录成功，欢迎进入后台管理系统');
+            }
+
+            // 登录弹窗中回车键触发登录
+            document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+            document.getElementById('loginUsername').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('loginPassword').focus();
+                }
+            });
+
+            // 登录弹窗点击遮罩关闭
+            document.getElementById('loginModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeLoginModal();
+            });
+
+            // ============ 轮播图逻辑 ============
+            function goToSlide(index) {
+                if (index === currentSlide) return;
+                carouselSlides[currentSlide].classList.remove('active');
+                dotButtons[currentSlide].classList.remove('active');
+                currentSlide = index;
+                carouselSlides[currentSlide].classList.add('active');
+                dotButtons[currentSlide].classList.add('active');
+                resetSlideAnimations();
+            }
+
+            function resetSlideAnimations() {
+                const activeSlide = carouselSlides[currentSlide];
+                const animatedEls = activeSlide.querySelectorAll('.slide-tag, .slide-title, .slide-desc, .slide-divider');
+                animatedEls.forEach(el => {
+                    el.style.animation = 'none';
+                    el.offsetHeight;
+                    el.style.animation = '';
+                });
+            }
+
+            function nextSlide() {
+                goToSlide((currentSlide + 1) % totalSlides);
+            }
+
+            function prevSlide() {
+                goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+            }
+
+            function startCarouselAutoPlay() {
+                stopCarouselAutoPlay();
+                if (!carouselPaused && sections.home.classList.contains('active')) {
+                    carouselInterval = setInterval(nextSlide, AUTO_PLAY_DELAY);
+                }
+            }
+
+            function stopCarouselAutoPlay() {
+                if (carouselInterval) {
+                    clearInterval(carouselInterval);
+                    carouselInterval = null;
+                }
+            }
+
+            function resetAutoPlayTimer() {
+                stopCarouselAutoPlay();
+                startCarouselAutoPlay();
+            }
+
+            carouselPrev.addEventListener('click', () => { prevSlide();
+                resetAutoPlayTimer(); });
+            carouselNext.addEventListener('click', () => { nextSlide();
+                resetAutoPlayTimer(); });
+            dotButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    goToSlide(parseInt(this.getAttribute('data-dot')));
+                    resetAutoPlayTimer();
+                });
+            });
+
+            const carouselContainer = document.getElementById('carousel');
+            carouselContainer.addEventListener('mouseenter', () => { carouselPaused = true;
+                stopCarouselAutoPlay(); });
+            carouselContainer.addEventListener('mouseleave', () => { carouselPaused = false; if (sections.home
+                    .classList.contains('active')) startCarouselAutoPlay(); });
+
+            let touchStartX = 0;
+            carouselContainer.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, {
+                passive: true });
+            carouselContainer.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide();
+                    resetAutoPlayTimer(); }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (!sections.home.classList.contains('active')) return;
+                if (e.key === 'ArrowLeft') { prevSlide();
+                    resetAutoPlayTimer(); }
+                if (e.key === 'ArrowRight') { nextSlide();
+                    resetAutoPlayTimer(); }
+            });
+
+            // ============ 导航栏滚动效果 ============
+            function handleScroll() {
+                navbar.classList.toggle('scrolled', window.scrollY > 30);
+            }
+            window.addEventListener('scroll', handleScroll, { passive: true });
+
+            // ============ 报名逻辑 ============
+            function submitEnroll() {
+                const name = document.getElementById('enrollName').value.trim();
+                const time = document.getElementById('enrollTime').value;
+                const style = document.getElementById('enrollStyle').value;
+                if (!name) { showToast('请输入姓名');
+                    return; }
+                if (!time) { showToast('请选择时间');
+                    return; }
+                if (!style) { showToast('请选择流派');
+                    return; }
+                const pending = getData(STORAGE_KEYS.pendingEnroll);
+                pending.push({
+                    id: Date.now(),
+                    name,
+                    time,
+                    style,
+                    status: 'pending',
+                    timestamp: new Date().toISOString(),
+                });
+                setData(STORAGE_KEYS.pendingEnroll, pending);
+                document.getElementById('enrollName').value = '';
+                document.getElementById('enrollTime').value = '';
+                document.getElementById('enrollStyle').value = '';
+                showToast('报名提交成功，等待管理员审核');
+            }
+
+            function renderApprovedEnroll() {
+                const approved = getData(STORAGE_KEYS.approvedEnroll);
+                const container = document.getElementById('approvedEnrollList');
+                if (!container) return;
+                const timeSlots = ['9点', '9点半', '10点'];
+                const MAX_PER_SLOT = 10;
+                const grouped = {};
+                timeSlots.forEach(t => grouped[t] = []);
+                approved.forEach(item => {
+                    if (grouped[item.time]) {
+                        grouped[item.time].push(item);
+                    } else {
+                        grouped['9点'].push(item);
+                    }
+                });
+                const hasAny = timeSlots.some(t => grouped[t].length > 0);
+                if (!hasAny) {
+                    container.innerHTML = '<div class="admin-empty">暂无已通过的报名记录</div>';
+                    return;
+                }
+                const slotLabels = {
+                    '9点': '9:00 时段',
+                    '9点半': '9:30 时段',
+                    '10点': '10:00 时段'
+                };
+                container.innerHTML = timeSlots.map(slot => {
+                    const items = grouped[slot];
+                    if (items.length === 0) return '';
+                    const displayItems = items.slice(-MAX_PER_SLOT);
+                    const extra = items.length - MAX_PER_SLOT;
+                    return `
+                        <div style="margin-bottom:16px;">
+                            <div style="font-size:0.85rem;font-weight:600;color:var(--gold-light);letter-spacing:0.05em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border-subtle);">
+                                ${slotLabels[slot]}
+                                <span style="font-size:0.7rem;color:var(--text-dim);font-weight:400;margin-left:8px;">(${items.length}人报名)</span>
+                            </div>
+                            ${displayItems.map(item => `
+                                <div class="admin-list-item" style="margin-bottom:6px;">
+                                    <div class="admin-list-info">
+                                        <div class="name">${escapeHTML(item.name)}</div>
+                                        <div class="detail">流派：${escapeHTML(item.style)}</div>
+                                    </div>
+                                    <span style="color:var(--gold-light);font-size:0.75rem;letter-spacing:0.04em;">✓ 已通过</span>
+                                </div>
+                            `).join('')}
+                            ${extra > 0 ? `
+                                <div style="text-align:center;color:var(--text-dim);font-size:0.72rem;padding:6px 0;letter-spacing:0.04em;">
+                                    ... 还有 ${extra} 人已报满（仅显示最近 ${MAX_PER_SLOT} 人）
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // ============ 成员逻辑 ============
+            function openMemberModal() {
+                document.getElementById('memberModalOverlay').classList.add('open');
+                document.getElementById('memberName').value = '';
+                document.getElementById('memberJoinTime').value = '';
+                document.getElementById('memberStyle').value = '';
+                document.getElementById('memberBio').value = '';
+            }
+
+            function closeMemberModal() {
+                document.getElementById('memberModalOverlay').classList.remove('open');
+            }
+
+            function addMember() {
+                const name = document.getElementById('memberName').value.trim();
+                const joinTime = document.getElementById('memberJoinTime').value.trim();
+                const style = document.getElementById('memberStyle').value;
+                const bio = document.getElementById('memberBio').value.trim();
+                if (!name) { showToast('请输入角色名');
+                    return; }
+                if (!joinTime) { showToast('请输入加入时间');
+                    return; }
+                if (!style) { showToast('请选择流派');
+                    return; }
+                const pending = getData(STORAGE_KEYS.pendingMembers);
+                pending.push({
+                    id: Date.now(),
+                    name,
+                    joinTime,
+                    style,
+                    bio: bio || '暂无简介',
+                    status: 'pending',
+                    timestamp: new Date().toISOString(),
+                });
+                setData(STORAGE_KEYS.pendingMembers, pending);
+                closeMemberModal();
+                showToast('成员申请已提交，等待管理员审核');
+            }
+
+            function renderMembers() {
+                const members = getData(STORAGE_KEYS.members);
+                const container = document.getElementById('membersGrid');
+                if (!container) return;
+                if (members.length === 0) {
+                    container.innerHTML = '<div class="admin-empty" style="grid-column:1/-1;">暂无成员，请添加</div>';
+                    return;
+                }
+                container.innerHTML = members.map(m => `
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <div class="card-title">${escapeHTML(m.name)}</div>
+                        <div class="card-subtitle">${escapeHTML(m.style)}</div>
+                        <div class="card-desc">${escapeHTML(m.bio)}</div>
+                        <div class="card-meta">
+                            <span>加入：${escapeHTML(m.joinTime)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderActivities() {
+                const activities = getData(STORAGE_KEYS.activities);
+                const container = document.getElementById('activitiesGrid');
+                if (!container) return;
+                if (activities.length === 0) {
+                    container.innerHTML = '<div class="admin-empty" style="grid-column:1/-1;">暂无活动，敬请期待</div>';
+                    return;
+                }
+                container.innerHTML = activities.map((a, i) => `
+                    <div class="activity-card" onclick="openActivityDetail(${i})" style="cursor:pointer;">
+                        <div class="card-title">${escapeHTML(a.name)}</div>
+                        <div class="card-desc" style="margin-top:4px;">${escapeHTML(a.desc)}</div>
+                        <div class="card-meta">
+                            <span>📅 ${escapeHTML(a.time)}</span>
+                            <span>📍 ${escapeHTML(a.place)}</span>
+                        </div>
+                        ${a.images && a.images.length > 0 ? `
+                            <div style="margin-top:10px;display:flex;gap:4px;flex-wrap:wrap;">
+                                ${a.images.slice(0, 3).map(url => `
+                                    <img src="${escapeHTML(url)}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;border:1px solid var(--border-subtle);" onerror="this.style.display='none'">
+                                `).join('')}
+                                ${a.images.length > 3 ? `<span style="font-size:0.7rem;color:var(--text-dim);align-self:center;">+${a.images.length - 3}</span>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+
+            // ============ 史书逻辑 ============
+            function openHistoryModal() {
+                document.getElementById('historyModalOverlay').classList.add('open');
+                document.getElementById('historyTitle').value = '';
+                document.getElementById('historyTime').value = '';
+                document.getElementById('historyContent').value = '';
+            }
+
+            function closeHistoryModal() {
+                document.getElementById('historyModalOverlay').classList.remove('open');
+            }
+
+            function submitHistory() {
+                const title = document.getElementById('historyTitle').value.trim();
+                const time = document.getElementById('historyTime').value.trim();
+                const content = document.getElementById('historyContent').value.trim();
+                if (!title) { showToast('请输入标题');
+                    return; }
+                if (!time) { showToast('请输入时间');
+                    return; }
+                if (!content) { showToast('请输入内容');
+                    return; }
+                const pending = getData(STORAGE_KEYS.pendingHistory);
+                pending.push({
+                    id: Date.now(),
+                    title,
+                    time,
+                    content,
+                    status: 'pending',
+                    timestamp: new Date().toISOString(),
+                });
+                setData(STORAGE_KEYS.pendingHistory, pending);
+                closeHistoryModal();
+                showToast('趣事提交成功，等待管理员审核发布');
+            }
+
+            function renderApprovedHistory() {
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                const container = document.getElementById('approvedHistoryList');
+                if (!container) return;
+                if (approved.length === 0) {
+                    container.innerHTML = '<div class="admin-empty">暂无已发布的趣事</div>';
+                    return;
+                }
+                container.innerHTML = approved.map((item, i) => `
+                    <div class="card" style="text-align:left;cursor:pointer;" onclick="openHistoryDetail(${i})">
+                        <div class="card-title" style="font-size:1rem;">${escapeHTML(item.title)}</div>
+                        <div class="card-subtitle">${escapeHTML(item.time)}</div>
+                        <div class="card-desc" style="margin-top:6px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${escapeHTML(item.content)}</div>
+                    </div>
+                `).join('');
+            }
+
+            // ============ 史书详情 ============
+            function openHistoryDetail(index) {
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                if (index < 0 || index >= approved.length) return;
+                const item = approved[index];
+                document.getElementById('historyDetailTitle').textContent = item.title;
+                document.getElementById('historyDetailTime').textContent = '📅 ' + item.time;
+                document.getElementById('historyDetailContent').textContent = item.content;
+                document.getElementById('historyDetailOverlay').classList.add('open');
+                document.getElementById('historyDetailInner').scrollTop = 0;
+            }
+
+            function closeHistoryDetail() {
+                document.getElementById('historyDetailOverlay').classList.remove('open');
+            }
+
+            // ============ 管理面板（扩展） ============
+            function openAdminPanel() {
+                document.getElementById('adminModalOverlay').classList.add('open');
+                adminTabCurrent = 'announcement';
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('.admin-tab[data-admin-tab="announcement"]').classList.add('active');
+                renderAdminPanel();
+                renderAnnouncements();
+            }
+
+            function closeAdminPanel() {
+                document.getElementById('adminModalOverlay').classList.remove('open');
+                renderApprovedEnroll();
+                renderApprovedHistory();
+                renderMembers();
+                renderActivities();
+            }
+
+            function switchAdminTab(tab) {
+                adminTabCurrent = tab;
+                document.querySelectorAll('.admin-tab').forEach(t => {
+                    t.classList.toggle('active', t.getAttribute('data-admin-tab') === tab);
+                });
+                renderAdminPanel();
+            }
+
+            function renderAdminPanel() {
+                const container = document.getElementById('adminPanelContent');
+                switch (adminTabCurrent) {
+                    case 'announcement': renderAnnouncementTab(container); break;
+                    case 'enroll': renderEnrollTab(container); break;
+                    case 'members': renderMembersTab(container); break;
+                    case 'activities': renderActivitiesTab(container); break;
+                    case 'carousel': renderCarouselTab(container); break;
+                    case 'history': renderHistoryTab(container); break;
+                    default: container.innerHTML = '<div class="admin-empty">请选择一个管理功能</div>';
+                }
+            }
+
+            // ============ 公告管理 ============
+            function getDefaultAnnouncements() {
+                return [
+                    '📢 欢迎加入<span class="highlight">剑揽尘缘阁</span>，百业纳新火热进行中！',
+                    '✨ 近期活动筹备中，敬请关注<span class="highlight">史书</span>页面获取最新动态。'
+                ];
+            }
+
+            function renderAnnouncements() {
+                let anns = getData(STORAGE_KEYS.announcements);
+                if (anns.length === 0) {
+                    anns = getDefaultAnnouncements();
+                    setData(STORAGE_KEYS.announcements, anns);
+                }
+                const el1 = document.getElementById('announcementText1');
+                const el2 = document.getElementById('announcementText2');
+                if (el1) el1.innerHTML = anns[0] || getDefaultAnnouncements()[0];
+                if (el2) el2.innerHTML = anns[1] || getDefaultAnnouncements()[1];
+            }
+
+            function renderAnnouncementTab(container) {
+                let anns = getData(STORAGE_KEYS.announcements);
+                if (anns.length === 0) {
+                    anns = getDefaultAnnouncements();
+                    setData(STORAGE_KEYS.announcements, anns);
+                }
+                container.innerHTML = `
+                    <div class="admin-section-title">首页公告栏编辑</div>
+                    <div class="form-group">
+                        <label class="form-label">公告一</label>
+                        <textarea class="form-textarea" id="adminAnnounce1" rows="2">${escapeHTML(anns[0] || getDefaultAnnouncements()[0])}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">公告二</label>
+                        <textarea class="form-textarea" id="adminAnnounce2" rows="2">${escapeHTML(anns[1] || getDefaultAnnouncements()[1])}</textarea>
+                    </div>
+                    <button class="btn" onclick="saveAnnouncements()">保存公告</button>
+                `;
+            }
+
+            function saveAnnouncements() {
+                const a1 = document.getElementById('adminAnnounce1').value.trim();
+                const a2 = document.getElementById('adminAnnounce2').value.trim();
+                if (!a1 || !a2) { showToast('请填写两条公告内容'); return; }
+                setData(STORAGE_KEYS.announcements, [a1, a2]);
+                renderAnnouncements();
+                showToast('✓ 公告已更新');
+            }
+
+            // ============ 轮播管理 ============
+            function getDefaultCarouselImages() {
+                return [
+                    'https://picsum.photos/1920/900?random=101',
+                    'https://picsum.photos/1920/900?random=102',
+                    'https://picsum.photos/1920/900?random=103',
+                    'https://picsum.photos/1920/900?random=104',
+                ];
+            }
+
+            function renderCarousel() {
+                let imgs = getData(STORAGE_KEYS.carouselImages);
+                if (imgs.length === 0) {
+                    imgs = getDefaultCarouselImages();
+                    setData(STORAGE_KEYS.carouselImages, imgs);
+                }
+                const slides = document.querySelectorAll('.carousel-slide');
+                slides.forEach((slide, i) => {
+                    const bg = slide.querySelector('.slide-bg-img');
+                    if (bg && i < imgs.length) {
+                        bg.style.backgroundImage = 'url(\'' + imgs[i] + '\')';
+                    }
+                });
+            }
+
+            function renderCarouselTab(container) {
+                let imgs = getData(STORAGE_KEYS.carouselImages);
+                if (imgs.length === 0) {
+                    imgs = getDefaultCarouselImages();
+                    setData(STORAGE_KEYS.carouselImages, imgs);
+                }
+                const slidesInfo = [
+                    { label: '第一张 · Honor', tag: 'JianLan · Honor', title: '剑揽尘缘，共赴江湖' },
+                    { label: '第二张 · Legacy', tag: 'JianLan · Legacy', title: '传承 · 精进' },
+                    { label: '第三张 · Unity', tag: 'JianLan · Unity', title: '同心协力，共铸辉煌' },
+                    { label: '第四张 · Vision', tag: 'JianLan · Vision', title: '洞见未来，引领风潮' },
+                ];
+                let html = '<div class="admin-section-title">首页轮播图管理（1920×900 最佳尺寸）</div>';
+                html += slidesInfo.map((info, i) => `
+                    <div style="margin-bottom:18px;padding:12px;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                        <div style="font-size:0.82rem;font-weight:600;color:var(--gold-light);letter-spacing:0.04em;margin-bottom:8px;">${info.label}</div>
+                        <div style="font-size:0.72rem;color:var(--text-dim);margin-bottom:6px;letter-spacing:0.03em;">${info.tag} — ${info.title}</div>
+                        <div class="form-group" style="margin-bottom:4px;">
+                            <input type="text" class="form-input" id="carouselUrl${i}" placeholder="图片链接，如 https://example.com/banner.jpg" value="${escapeHTML(imgs[i] || '')}" style="font-size:0.82rem;">
+                        </div>
+                        ${imgs[i] ? '<div style="margin-top:6px;"><img src="' + escapeHTML(imgs[i]) + '" style="max-width:100%;max-height:120px;border-radius:4px;border:1px solid var(--border-subtle);object-fit:cover;" onerror="this.style.display=\'none\'"></div>' : ''}
+                    </div>
+                `).join('');
+                html += `
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn" onclick="saveCarouselImgs()">保存轮播图</button>
+                        <button class="btn btn-sm" onclick="resetCarouselImgs()" style="border-color:var(--border-medium);color:var(--text-secondary);">恢复默认</button>
+                    </div>
+                `;
+                container.innerHTML = html;
+            }
+
+            function saveCarouselImgs() {
+                const urls = [];
+                for (let i = 0; i < 4; i++) {
+                    const val = document.getElementById('carouselUrl' + i).value.trim();
+                    if (val) urls.push(val);
+                }
+                if (urls.length === 0) { showToast('请至少输入一张图片链接'); return; }
+                setData(STORAGE_KEYS.carouselImages, urls);
+                renderCarousel();
+                showToast('✓ 轮播图已更新');
+            }
+
+            function resetCarouselImgs() {
+                const defaults = getDefaultCarouselImages();
+                setData(STORAGE_KEYS.carouselImages, defaults);
+                renderCarousel();
+                renderAdminPanel();
+                showToast('已恢复默认轮播图');
+            }
+
+            // ============ 报名审批 ============
+            function renderEnrollTab(container) {
+                const pending = getData(STORAGE_KEYS.pendingEnroll);
+                const approved = getData(STORAGE_KEYS.approvedEnroll);
+                const timeSlotOptions = ['9点', '9点半', '10点'];
+                const MAX_PER_SLOT = 10;
+                let html = '<div class="admin-section-title">待审核报名</div>';
+                if (pending.length === 0) {
+                    html += '<div class="admin-empty">暂无待审核的报名记录</div>';
+                } else {
+                    html += pending.map((item, idx) => `
+                        <div class="admin-list-item pending-item">
+                            <div class="admin-list-info">
+                                <div class="name">${escapeHTML(item.name)} <span class="badge-pending">需审核</span></div>
+                                <div class="detail">时间：${escapeHTML(item.time)} &nbsp;|&nbsp; 流派：${escapeHTML(item.style)} &nbsp;|&nbsp; 提交：${new Date(item.timestamp).toLocaleDateString()}</div>
+                            </div>
+                            <button class="btn btn-success btn-sm" onclick="approveEnroll(${idx})">确认通过</button>
+                        </div>
+                    `).join('');
+                }
+                html += '<div class="admin-section-title" style="margin-top:20px;">已通过报名（公示栏）</div>';
+                if (approved.length === 0) {
+                    html += '<div class="admin-empty">暂无已通过的报名记录</div>';
+                } else {
+                    const slotLabels = {
+                        '9点': '9:00 时段',
+                        '9点半': '9:30 时段',
+                        '10点': '10:00 时段'
+                    };
+                    const grouped = {};
+                    timeSlotOptions.forEach(t => grouped[t] = []);
+                    approved.forEach((item, idx) => {
+                        const slot = grouped[item.time] ? item.time : '9点';
+                        grouped[slot].push({ item, idx });
+                    });
+                    html += timeSlotOptions.map(slot => {
+                        const entries = grouped[slot];
+                        if (entries.length === 0) return '';
+                        const displayEntries = entries.slice(-MAX_PER_SLOT);
+                        const extra = entries.length - MAX_PER_SLOT;
+                        return `
+                            <div style="margin-bottom:18px;padding:10px 12px;background:var(--bg-secondary);border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
+                                <div style="font-size:0.82rem;font-weight:600;color:var(--gold-light);letter-spacing:0.05em;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border-gold);">
+                                    ${slotLabels[slot]}
+                                    <span style="font-size:0.7rem;color:var(--text-dim);font-weight:400;margin-left:8px;">(${entries.length}人)</span>
+                                </div>
+                                ${displayEntries.map(({ item, idx }) => `
+                                    <div class="admin-list-item approved-item" style="margin-bottom:6px;">
+                                        <div class="admin-list-info">
+                                            <div class="name">${escapeHTML(item.name)} <span class="badge-approved">已通过</span></div>
+                                            <div class="detail">流派：${escapeHTML(item.style)}</div>
+                                        </div>
+                                        <div class="admin-actions" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                            <select class="admin-time-select" onchange="changeEnrollTimeSlot(${idx}, this.value)" style="background:var(--bg-tertiary);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:3px;padding:5px 8px;font-size:0.72rem;font-family:var(--font-body);cursor:pointer;outline:none;">
+                                                ${timeSlotOptions.map(t => `
+                                                    <option value="${t}" ${item.time === t ? 'selected' : ''}>${t}</option>
+                                                `).join('')}
+                                            </select>
+                                            <button class="btn btn-danger btn-sm" onclick="removeApprovedEnroll(${idx})">移出</button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                                ${extra > 0 ? `
+                                    <div style="text-align:center;color:var(--text-dim);font-size:0.7rem;padding:4px 0;letter-spacing:0.04em;">
+                                        ... 还有 ${extra} 人（仅显示最近 ${MAX_PER_SLOT} 人）
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    }).join('');
+                }
+                container.innerHTML = html;
+            }
+
+            function approveEnroll(index) {
+                const pending = getData(STORAGE_KEYS.pendingEnroll);
+                if (index < 0 || index >= pending.length) return;
+                const item = pending.splice(index, 1)[0];
+                setData(STORAGE_KEYS.pendingEnroll, pending);
+                const approved = getData(STORAGE_KEYS.approvedEnroll);
+                item.status = 'approved';
+                approved.push(item);
+                setData(STORAGE_KEYS.approvedEnroll, approved);
+                renderAdminPanel();
+                renderApprovedEnroll();
+                showToast('✓ 报名已通过审核');
+            }
+
+            function removeApprovedEnroll(index) {
+                const approved = getData(STORAGE_KEYS.approvedEnroll);
+                if (index < 0 || index >= approved.length) return;
+                approved.splice(index, 1);
+                setData(STORAGE_KEYS.approvedEnroll, approved);
+                renderAdminPanel();
+                renderApprovedEnroll();
+                showToast('已从公示栏移除');
+            }
+
+            function changeEnrollTimeSlot(index, newTime) {
+                const approved = getData(STORAGE_KEYS.approvedEnroll);
+                if (index < 0 || index >= approved.length) return;
+                approved[index].time = newTime;
+                setData(STORAGE_KEYS.approvedEnroll, approved);
+                renderAdminPanel();
+                renderApprovedEnroll();
+                showToast('✓ 时间段已调整为 ' + newTime);
+            }
+
+            function logoutAdmin() {
+                isAdminLoggedIn = false;
+                setData('adminSession', []);
+                closeAdminPanel();
+                showToast('已退出登录');
+            }
+
+            // ============ 成员审核 ============
+            function renderMembersTab(container) {
+                const pending = getData(STORAGE_KEYS.pendingMembers);
+                const approved = getData(STORAGE_KEYS.members);
+                let html = '<div class="admin-section-title">待审核成员</div>';
+                if (pending.length === 0) {
+                    html += '<div class="admin-empty">暂无待审核的成员申请</div>';
+                } else {
+                    html += pending.map((item, idx) => `
+                        <div class="admin-list-item pending-item">
+                            <div class="admin-list-info">
+                                <div class="name">${escapeHTML(item.name)} <span class="badge-pending">需审核</span></div>
+                                <div class="detail">流派：${escapeHTML(item.style)} &nbsp;|&nbsp; 申请：${new Date(item.timestamp).toLocaleDateString()}</div>
+                                <div class="detail" style="font-size:0.75rem;color:var(--text-secondary);">简介：${escapeHTML(item.bio)} &nbsp;|&nbsp; 加入：${escapeHTML(item.joinTime)}</div>
+                            </div>
+                            <div class="admin-actions">
+                                <button class="btn btn-success btn-sm" onclick="approveMember(${idx})">通过</button>
+                                <button class="btn btn-danger btn-sm" onclick="rejectMember(${idx})">拒绝</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                html += '<div class="admin-section-title" style="margin-top:20px;">已通过成员</div>';
+                if (approved.length === 0) {
+                    html += '<div class="admin-empty">暂无已通过的成员</div>';
+                } else {
+                    html += approved.map((item, idx) => `
+                        <div class="admin-list-item approved-item">
+                            <div class="admin-list-info">
+                                <div class="name">${escapeHTML(item.name)} <span class="badge-approved">已通过</span></div>
+                                <div class="detail">${escapeHTML(item.style)} &nbsp;|&nbsp; ${escapeHTML(item.joinTime)}</div>
+                            </div>
+                            <button class="btn btn-danger btn-sm" onclick="removeMember(${idx})">移除成员</button>
+                        </div>
+                    `).join('');
+                }
+                container.innerHTML = html;
+            }
+
+            function approveMember(index) {
+                const pending = getData(STORAGE_KEYS.pendingMembers);
+                if (index < 0 || index >= pending.length) return;
+                const item = pending.splice(index, 1)[0];
+                setData(STORAGE_KEYS.pendingMembers, pending);
+                const members = getData(STORAGE_KEYS.members);
+                item.status = 'approved';
+                members.push(item);
+                setData(STORAGE_KEYS.members, members);
+                renderAdminPanel();
+                renderMembers();
+                showToast('✓ 成员已通过审核');
+            }
+
+            function rejectMember(index) {
+                const pending = getData(STORAGE_KEYS.pendingMembers);
+                if (index < 0 || index >= pending.length) return;
+                pending.splice(index, 1);
+                setData(STORAGE_KEYS.pendingMembers, pending);
+                renderAdminPanel();
+                showToast('已拒绝该成员申请');
+            }
+
+            function removeMember(index) {
+                const members = getData(STORAGE_KEYS.members);
+                if (index < 0 || index >= members.length) return;
+                members.splice(index, 1);
+                setData(STORAGE_KEYS.members, members);
+                renderAdminPanel();
+                renderMembers();
+                showToast('已移除成员');
+            }
+
+            // ============ 活动管理 ============
+            function renderActivitiesTab(container) {
+                const activities = getData(STORAGE_KEYS.activities);
+                let html = `
+                    <div class="admin-section-title">添加新活动</div>
+                    <div class="form-group">
+                        <label class="form-label">活动名称</label>
+                        <input type="text" class="form-input" id="adminActivityName" placeholder="请输入活动名称">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">活动时间</label>
+                        <input type="text" class="form-input" id="adminActivityTime" placeholder="如：2024年6月15日">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">活动地点</label>
+                        <input type="text" class="form-input" id="adminActivityPlace" placeholder="活动地点">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">活动描述</label>
+                        <textarea class="form-textarea" id="adminActivityDesc" placeholder="活动详情描述" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">活动图片链接（可添加多张，每行一个URL）</label>
+                        <textarea class="form-textarea" id="adminActivityImages" placeholder="https://example.com/image1.jpg" rows="2" style="font-size:0.8rem;"></textarea>
+                        <div style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;letter-spacing:0.03em;">💡 每行一个图片链接，第一张将作为封面图</div>
+                    </div>
+                    <button class="btn" onclick="addActivity()" style="margin-bottom:20px;">添加活动</button>
+                `;
+                html += '<div class="admin-section-title">已发布活动</div>';
+                if (activities.length === 0) {
+                    html += '<div class="admin-empty">暂无活动，请添加</div>';
+                } else {
+                    html += activities.map((item, idx) => `
+                        <div class="admin-list-item approved-item">
+                            <div class="admin-list-info">
+                                <div class="name">${escapeHTML(item.name)}</div>
+                                <div class="detail">${escapeHTML(item.time)} &nbsp;|&nbsp; ${escapeHTML(item.place)} ${item.images && item.images.length > 0 ? '&nbsp;|&nbsp; 🖼 ' + item.images.length + '张图' : ''}</div>
+                                <div class="detail" style="font-size:0.75rem;color:var(--text-secondary);">${escapeHTML(item.desc)}</div>
+                            </div>
+                            <div class="admin-actions">
+                                <button class="btn btn-sm" onclick="editActivityImages(${idx})" style="border-color:var(--border-medium);color:var(--text-secondary);">图片</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteActivity(${idx})">删除</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                container.innerHTML = html;
+            }
+
+            function addActivity() {
+                const name = document.getElementById('adminActivityName').value.trim();
+                const time = document.getElementById('adminActivityTime').value.trim();
+                const place = document.getElementById('adminActivityPlace').value.trim();
+                const desc = document.getElementById('adminActivityDesc').value.trim();
+                const imagesRaw = document.getElementById('adminActivityImages').value.trim();
+                if (!name) { showToast('请输入活动名称'); return; }
+                if (!time) { showToast('请输入活动时间'); return; }
+                if (!place) { showToast('请输入活动地点'); return; }
+                const images = imagesRaw ? imagesRaw.split('\n').map(s => s.trim()).filter(s => s.startsWith('http')) : [];
+                const activities = getData(STORAGE_KEYS.activities);
+                activities.push({
+                    id: Date.now(),
+                    name,
+                    time,
+                    place,
+                    desc: desc || '暂无详情',
+                    images: images,
+                    timestamp: new Date().toISOString(),
+                });
+                setData(STORAGE_KEYS.activities, activities);
+                document.getElementById('adminActivityName').value = '';
+                document.getElementById('adminActivityTime').value = '';
+                document.getElementById('adminActivityPlace').value = '';
+                document.getElementById('adminActivityDesc').value = '';
+                document.getElementById('adminActivityImages').value = '';
+                renderAdminPanel();
+                renderActivities();
+                showToast('✓ 活动已添加' + (images.length > 0 ? '（含' + images.length + '张图片）' : ''));
+            }
+
+            function deleteActivity(index) {
+                const activities = getData(STORAGE_KEYS.activities);
+                if (index < 0 || index >= activities.length) return;
+                activities.splice(index, 1);
+                setData(STORAGE_KEYS.activities, activities);
+                renderAdminPanel();
+                renderActivities();
+                showToast('活动已删除');
+            }
+
+            // ============ 活动详情（公众号样式） ============
+            function openActivityDetail(index) {
+                const activities = getData(STORAGE_KEYS.activities);
+                if (index < 0 || index >= activities.length) return;
+                const a = activities[index];
+                const banner = document.getElementById('activityDetailBanner');
+                const bannerImg = banner.querySelector('img');
+                if (bannerImg) bannerImg.remove();
+                if (a.images && a.images.length > 0) {
+                    const img = document.createElement('img');
+                    img.src = a.images[0];
+                    img.alt = a.name;
+                    img.onerror = function() { this.style.display = 'none'; };
+                    banner.insertBefore(img, banner.firstChild);
+                    banner.querySelector('.banner-placeholder').style.display = 'none';
+                } else {
+                    const placeholder = banner.querySelector('.banner-placeholder');
+                    if (placeholder) placeholder.style.display = '';
+                }
+                document.getElementById('activityDetailTitle').textContent = a.name;
+                document.getElementById('activityDetailMeta').innerHTML = `
+                    <span>📅 ${escapeHTML(a.time)}</span>
+                    <span>📍 ${escapeHTML(a.place)}</span>
+                `;
+                document.getElementById('activityDetailDesc').textContent = a.desc || '暂无详情';
+                const imagesContainer = document.getElementById('activityDetailImages');
+                if (a.images && a.images.length > 1) {
+                    const extraImages = a.images.slice(1);
+                    imagesContainer.innerHTML = `
+                        <div style="margin-top:12px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+                            <div style="font-size:0.75rem;color:var(--text-dim);letter-spacing:0.04em;margin-bottom:10px;">活动图片 · ${extraImages.length}张</div>
+                            <div class="activity-detail-images ${extraImages.length === 1 ? 'single' : ''}">
+                                ${extraImages.map(url => `
+                                    <img src="${escapeHTML(url)}" onerror="this.style.display='none'" onclick="openImagePreview('${escapeHTML(url)}')" style="cursor:zoom-in;">
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    imagesContainer.innerHTML = '';
+                }
+                document.getElementById('activityDetailOverlay').classList.add('open');
+                document.getElementById('activityDetailInner').scrollTop = 0;
+            }
+
+            function closeActivityDetail() {
+                document.getElementById('activityDetailOverlay').classList.remove('open');
+            }
+
+            function openImagePreview(url) {
+                document.getElementById('imagePreviewImg').src = url;
+                document.getElementById('imagePreviewOverlay').classList.add('open');
+            }
+
+            function closeImagePreview() {
+                document.getElementById('imagePreviewOverlay').classList.remove('open');
+            }
+
+            // ============ 活动图片编辑 ============
+            let editingActivityIndex = -1;
+
+            function editActivityImages(index) {
+                const activities = getData(STORAGE_KEYS.activities);
+                if (index < 0 || index >= activities.length) return;
+                editingActivityIndex = index;
+                const a = activities[index];
+                const currentImages = a.images && a.images.length > 0 ? a.images.join('\n') : '';
+                const container = document.getElementById('adminPanelContent');
+                container.innerHTML = `
+                    <div class="admin-section-title">编辑活动图片 — ${escapeHTML(a.name)}</div>
+                    <div class="form-group">
+                        <label class="form-label">现有图片链接（每行一个URL）</label>
+                        <textarea class="form-textarea" id="editActivityImages" rows="4" style="font-size:0.8rem;">${escapeHTML(currentImages)}</textarea>
+                        <div style="font-size:0.7rem;color:var(--text-dim);margin-top:4px;letter-spacing:0.03em;">💡 修改后点击保存，第一张将作为封面图</div>
+                    </div>
+                    ${a.images && a.images.length > 0 ? `
+                        <div style="margin-bottom:16px;display:flex;gap:6px;flex-wrap:wrap;">
+                            ${a.images.map(url => `
+                                <div style="position:relative;display:inline-block;">
+                                    <img src="${escapeHTML(url)}" style="width:80px;height:80px;object-fit:cover;border-radius:4px;border:1px solid var(--border-subtle);" onerror="this.style.display='none'">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn" onclick="saveActivityImages()">保存图片</button>
+                        <button class="btn btn-sm" onclick="cancelEditActivityImages()" style="border-color:var(--border-medium);color:var(--text-secondary);">取消</button>
+                    </div>
+                `;
+            }
+
+            function saveActivityImages() {
+                const activities = getData(STORAGE_KEYS.activities);
+                if (editingActivityIndex < 0 || editingActivityIndex >= activities.length) return;
+                const raw = document.getElementById('editActivityImages').value.trim();
+                const images = raw ? raw.split('\n').map(s => s.trim()).filter(s => s.startsWith('http')) : [];
+                activities[editingActivityIndex].images = images;
+                setData(STORAGE_KEYS.activities, activities);
+                editingActivityIndex = -1;
+                renderAdminPanel();
+                renderActivities();
+                showToast('✓ 活动图片已更新');
+            }
+
+            function cancelEditActivityImages() {
+                editingActivityIndex = -1;
+                renderAdminPanel();
+            }
+
+            // ============ 史书管理 ============
+            function renderHistoryTab(container) {
+                const pending = getData(STORAGE_KEYS.pendingHistory);
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                let html = '<div class="admin-section-title">待审核趣事</div>';
+                if (pending.length === 0) {
+                    html += '<div class="admin-empty">暂无待审核的趣事</div>';
+                } else {
+                    html += pending.map((item, idx) => `
+                        <div class="admin-list-item pending-item">
+                            <div class="admin-list-info">
+                                <div class="name">${escapeHTML(item.title)} <span class="badge-pending">需审核</span></div>
+                                <div class="detail">时间：${escapeHTML(item.time)} &nbsp;|&nbsp; 提交：${new Date(item.timestamp).toLocaleDateString()}</div>
+                                <div class="detail" style="color:var(--text-secondary);font-size:0.78rem;">${escapeHTML(item.content)}</div>
+                            </div>
+                            <button class="btn btn-success btn-sm" onclick="approveHistory(${idx})">确认发布</button>
+                        </div>
+                    `).join('');
+                }
+                html += '<div class="admin-section-title" style="margin-top:20px;">已发布趣事</div>';
+                if (approved.length === 0) {
+                    html += '<div class="admin-empty">暂无已发布的趣事</div>';
+                } else {
+                    html += approved.map((item, idx) => `
+                        <div class="admin-list-item approved-item">
+                            <div class="admin-list-info">
+                                <div class="name">${escapeHTML(item.title)} <span class="badge-approved">已发布</span></div>
+                                <div class="detail">时间：${escapeHTML(item.time)}</div>
+                                <div class="detail" style="color:var(--text-secondary);font-size:0.78rem;">${escapeHTML(item.content)}</div>
+                            </div>
+                            <div class="admin-actions">
+                                <button class="btn btn-sm" onclick="editHistoryItem(${idx})" style="border-color:var(--border-medium);color:var(--text-secondary);">编辑</button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteHistoryItem(${idx})">删除</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                container.innerHTML = html;
+            }
+
+            function approveHistory(idx) {
+                const pending = getData(STORAGE_KEYS.pendingHistory);
+                if (idx < 0 || idx >= pending.length) return;
+                const item = pending.splice(idx, 1)[0];
+                setData(STORAGE_KEYS.pendingHistory, pending);
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                item.status = 'approved';
+                approved.push(item);
+                setData(STORAGE_KEYS.approvedHistory, approved);
+                renderAdminPanel();
+                renderApprovedHistory();
+                showToast('✓ 趣事已发布');
+            }
+
+            let editingHistoryIndex = -1;
+
+            function editHistoryItem(idx) {
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                if (idx < 0 || idx >= approved.length) return;
+                editingHistoryIndex = idx;
+                const item = approved[idx];
+                document.getElementById('editHistoryTitle').value = item.title;
+                document.getElementById('editHistoryTime').value = item.time;
+                document.getElementById('editHistoryContent').value = item.content;
+                document.getElementById('editHistoryModalOverlay').classList.add('open');
+            }
+
+            function closeEditHistoryModal() {
+                document.getElementById('editHistoryModalOverlay').classList.remove('open');
+                editingHistoryIndex = -1;
+            }
+
+            function confirmEditHistory() {
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                if (editingHistoryIndex < 0 || editingHistoryIndex >= approved.length) return;
+                const title = document.getElementById('editHistoryTitle').value.trim();
+                const time = document.getElementById('editHistoryTime').value.trim();
+                const content = document.getElementById('editHistoryContent').value.trim();
+                if (!title) { showToast('请输入标题'); return; }
+                if (!time) { showToast('请输入时间'); return; }
+                if (!content) { showToast('请输入内容'); return; }
+                approved[editingHistoryIndex].title = title;
+                approved[editingHistoryIndex].time = time;
+                approved[editingHistoryIndex].content = content;
+                setData(STORAGE_KEYS.approvedHistory, approved);
+                closeEditHistoryModal();
+                renderAdminPanel();
+                renderApprovedHistory();
+                showToast('✓ 趣事已更新');
+            }
+
+            function deleteHistoryItem(idx) {
+                const approved = getData(STORAGE_KEYS.approvedHistory);
+                if (idx < 0 || idx >= approved.length) return;
+                if (!confirm('确定要删除这条趣事吗？')) return;
+                approved.splice(idx, 1);
+                setData(STORAGE_KEYS.approvedHistory, approved);
+                renderAdminPanel();
+                renderApprovedHistory();
+                showToast('趣事已删除');
+            }
+
+            // ============ 工具函数 ============
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            function copyWechat() {
+                const wechat = 'xxxxxxxxxx';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(wechat).then(() => {
+                        showToast('微信号已复制：' + wechat);
+                    }).catch(() => {
+                        showToast('微信号：' + wechat + '（请手动复制）');
+                    });
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = wechat;
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('微信号已复制：' + wechat);
+                }
+            }
+
+            // ============ 模态框点击遮罩关闭 ============
+            document.getElementById('memberModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeMemberModal();
+            });
+            document.getElementById('historyModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeHistoryModal();
+            });
+            document.getElementById('editHistoryModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeEditHistoryModal();
+            });
+            document.getElementById('activityDetailOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeActivityDetail();
+            });
+            document.getElementById('historyDetailOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeHistoryDetail();
+            });
+            document.getElementById('adminModalOverlay').addEventListener('click', function(e) {
+                if (e.target === this) closeAdminPanel();
+            });
+
+            // ============ ESC关闭模态框 ============
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLoginModal();
+                    closeMemberModal();
+                    closeHistoryModal();
+                    closeEditHistoryModal();
+                    closeActivityDetail();
+                    closeImagePreview();
+                    closeHistoryDetail();
+                    closeAdminPanel();
+                }
+            });
+
+            // ============ 全局函数暴露 ============
+            window.navigateTo = navigateTo;
+            window.openLoginModal = openLoginModal;
+            window.closeLoginModal = closeLoginModal;
+            window.handleLogin = handleLogin;
+            window.submitEnroll = submitEnroll;
+            window.openMemberModal = openMemberModal;
+            window.closeMemberModal = closeMemberModal;
+            window.addMember = addMember;
+            window.openHistoryModal = openHistoryModal;
+            window.closeHistoryModal = closeHistoryModal;
+            window.submitHistory = submitHistory;
+            window.openAdminPanel = openAdminPanel;
+            window.closeAdminPanel = closeAdminPanel;
+            window.switchAdminTab = switchAdminTab;
+            window.approveEnroll = approveEnroll;
+            window.removeApprovedEnroll = removeApprovedEnroll;
+            window.changeEnrollTimeSlot = changeEnrollTimeSlot;
+            window.approveHistory = approveHistory;
+            window.approveMember = approveMember;
+            window.rejectMember = rejectMember;
+            window.removeMember = removeMember;
+            window.addActivity = addActivity;
+            window.deleteActivity = deleteActivity;
+            window.openActivityDetail = openActivityDetail;
+            window.closeActivityDetail = closeActivityDetail;
+            window.openImagePreview = openImagePreview;
+            window.closeImagePreview = closeImagePreview;
+            window.editActivityImages = editActivityImages;
+            window.saveActivityImages = saveActivityImages;
+            window.cancelEditActivityImages = cancelEditActivityImages;
+            window.openHistoryDetail = openHistoryDetail;
+            window.closeHistoryDetail = closeHistoryDetail;
+            window.editHistoryItem = editHistoryItem;
+            window.deleteHistoryItem = deleteHistoryItem;
+            window.confirmEditHistory = confirmEditHistory;
+            window.closeEditHistoryModal = closeEditHistoryModal;
+            window.saveAnnouncements = saveAnnouncements;
+            window.saveCarouselImgs = saveCarouselImgs;
+            window.resetCarouselImgs = resetCarouselImgs;
+            window.logoutAdmin = logoutAdmin;
+            window.copyWechat = copyWechat;
+
+            // ============ 初始化 ============
+            function init() {
+                setActiveNav('home');
+                showSection('home');
+                startCarouselAutoPlay();
+                handleScroll();
+                renderAnnouncements();
+                renderCarousel();
+                renderApprovedEnroll();
+                renderMembers();
+                renderActivities();
+                renderApprovedHistory();
+            }
+            (async function bootstrap() {
+                await loadAllData();
+                init();
+            })();
+
+            // 窗口大小变化
+            let resizeDebounce;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(() => {
+                    carouselSlides.forEach((s, i) => {
+                        s.classList.toggle('active', i === currentSlide);
+                    });
+                }, 250);
+            });
+
+            console.log('剑揽尘缘阁 · 燕云十六声百业官网 已就绪');
+            console.log('后台管理入口：导航栏左侧菱形图标 → 登录验证');
+            console.log('管理员账号：jianlanchenyuenge  密码：jlcyg202669');
+            console.log('所有数据使用 localStorage 持久化存储');
+        })();
+    </script>
+</body>
+</html>
